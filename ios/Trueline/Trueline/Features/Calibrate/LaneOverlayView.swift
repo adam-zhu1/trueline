@@ -57,10 +57,10 @@ struct LaneOverlayView: View, Animatable {
                 line(view(t, 0), view(t, length), .white.opacity(0.22), 1)
             }
             // Lane outline: gutters, foul line, pin line.
-            line(view(0, 0), view(0, length), .accentColor, 2)
-            line(view(1, 0), view(1, length), .accentColor, 2)
-            line(view(0, 0), view(1, 0), .accentColor, 2)
-            line(view(0, length), view(1, length), .accentColor, 2)
+            line(view(0, 0), view(0, length), Color.brandMint, 2)
+            line(view(1, 0), view(1, length), Color.brandMint, 2)
+            line(view(0, 0), view(1, 0), Color.brandMint, 2)
+            line(view(0, length), view(1, length), Color.brandMint, 2)
 
             // Arrows: small triangles at the nominal V.
             for board in LaneModel.arrowBoards {
@@ -70,7 +70,7 @@ struct LaneOverlayView: View, Animatable {
                 tri.addLine(to: CGPoint(x: tip.x - 4, y: tip.y + 4))
                 tri.addLine(to: CGPoint(x: tip.x + 4, y: tip.y + 4))
                 tri.closeSubpath()
-                context.stroke(tri, with: .color(.accentColor), lineWidth: 1.5)
+                context.stroke(tri, with: .color(Color.brandMint), lineWidth: 1.5)
             }
 
             // Pin spots, sized to a real pin's width (about 4.5 boards).
