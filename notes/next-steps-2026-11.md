@@ -38,6 +38,18 @@ have to be offer codes. Test one before handing any out.
 is January and February, ahead of the USBC Open Championships (Feb 27 to
 Jul 24, 2027, Las Vegas).
 
+## Status on Dec 1
+
+- 1.1 is archived as build 3 and waits on Apple's updated license agreement
+  before it can be uploaded. It goes in without the alley session: the review
+  notes use the IMG_5108 sample clip and an at-home screen recording.
+- Done since this plan was written: the automatic drift check (Nov 5, which
+  was step 5), CSV export (Nov 9, half of step 6), saved shots are stamped with the analyzer version (Nov 7), and the
+  rev rate plan is written (Nov 15). Accessibility, light appearance,
+  calibration zoom and left-handed lanes also landed.
+- Still open from the list: the alley session, the TestFlight beta, rev rate
+  in the app, per-session notes and detector retraining.
+
 ## Order of work
 
 1. **Alley session.** Follow `alley-visit-checklist.md`, and also:
@@ -67,5 +79,6 @@ Jul 24, 2027, Las Vegas).
   judge.
 - Batch-2 alley clips 5112, 5113 and 5114 still barely detect the ball. The
   focus crop only helps once a track has locked.
-- Saved shots from 1.0 keep their old, shifted numbers. `SavedShot` has no
-  analyzer version field to flag them.
+- Saved shots from 1.0 keep their old, shifted numbers. Since Nov 7 they are
+  stamped as analyzer version 1 and show a note in History, but they are not
+  re-run.
