@@ -18,6 +18,10 @@ final class BowlingSession {
     /// Target-line practice: the board at the arrows the bowler is aiming
     /// over; per-throw miss and session accuracy derive from it.
     var targetBoard: Double?
+    /// Free-form notes for the session: the adjustment tried, how the lanes
+    /// changed, what a coach said. Defaults to empty so the migration stays
+    /// additive like the tags above.
+    var notes: String = ""
 
     init(date: Date = .now) {
         self.date = date

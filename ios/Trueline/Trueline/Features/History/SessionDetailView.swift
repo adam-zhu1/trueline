@@ -77,6 +77,17 @@ struct SessionDetailView: View {
                 }
             }
 
+            // Bowlers asked for somewhere to write down the move they made
+            // or what the lanes did; it stays with the session's numbers.
+            Section("Notes") {
+                TextField(
+                    "Moves, lane changes, what to try next",
+                    text: $session.notes,
+                    axis: .vertical
+                )
+                .lineLimit(3...10)
+            }
+
             Section("Throws") {
                 ForEach(Array(shots.enumerated()), id: \.element.persistentModelID) { index, shot in
                     NavigationLink(value: shot.persistentModelID) {
