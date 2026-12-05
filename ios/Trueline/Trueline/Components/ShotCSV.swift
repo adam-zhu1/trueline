@@ -9,13 +9,15 @@ import UniformTypeIdentifiers
 enum ShotCSV {
     /// Column order is part of the format: 1.0 columns keep their places
     /// (only the speed header now names the speed and unit), and 1.1
-    /// metrics are appended after analyzer_version.
+    /// metrics are appended after analyzer_version, then the session's tags
+    /// and notes, repeated on each of its throws so rows filter on their own.
     static func header(speedUnit: String = "mph") -> [String] {
         let unit = speedUnit == "kmh" ? "kmh" : "mph"
         return [
             "date", "session", "launch_speed_\(unit)", "board_at_arrows", "breakpoint_board",
             "breakpoint_ft", "entry_board", "entry_angle_deg", "analyzer_version",
             "foul_line_board", "launch_angle_deg", "hook_boards", "average_speed_\(unit)", "shot_time_s",
+            "ball", "center", "oil_pattern", "session_notes",
         ]
     }
 
@@ -38,6 +40,10 @@ enum ShotCSV {
                 number(shot.hookBoards),
                 speed(shot.averageSpeedMph),
                 number(shot.shotTimeSeconds, places: 2),
+                shot.session?.ball ?? "",
+                shot.session?.center ?? "",
+                shot.session?.oilPattern ?? "",
+                shot.session?.notes ?? "",
             ]
         }
         // RFC 4180 line endings, so Excel and Numbers agree on rows.
@@ -48,8 +54,8 @@ enum ShotCSV {
 
     /// Quotes a field only when it has to: commas, quotes, or line breaks.
     /// Inner quotes double. A leading = + - @ is prefixed with an apostrophe
-    /// so a spreadsheet never runs a cell as a formula (today every field
-    /// is a number or a date, but session names may join later).
+    /// so a spreadsheet never runs a cell as a formula, since the session
+    /// tags and notes are whatever the bowler typed.
     static func escape(_ field: String) -> String {
         var value = field
         if let first = value.first, "=+@".contains(first) || (first == "-" && Double(value) == nil) {
